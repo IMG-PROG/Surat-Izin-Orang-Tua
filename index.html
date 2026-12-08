@@ -1057,7 +1057,7 @@
                 setInterval(() => { loadAllSubmissions().catch(() => {}); }, 20000);
             } catch (err) {
                 console.error('Supabase init error:', err);
-                showToast('Gagal terhubung ke database. Periksa URL & key Supabase.', 'error');
+                showToast(`Gagal terhubung ke database [${err.code || 'tanpa kode'}]: ${err.message || err}`, 'error');
             } finally {
                 supabaseReadyResolve();
             }
@@ -1175,7 +1175,7 @@
             setTimeout(() => {
                 toast.classList.add('opacity-0', '-translate-y-2');
                 setTimeout(() => toast.remove(), 300);
-            }, 3500);
+            }, type === 'error' ? 15000 : 3500);
         };
 
         // VIEW MODE SWITCHER (PARENT FORM VS COMMITTEE LIVE REKAP)
