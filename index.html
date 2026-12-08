@@ -728,7 +728,6 @@
             <form id="pin-form" onsubmit="verifyCommitteePin(event)" class="mt-6 space-y-4">
                 <div>
                     <input type="password" id="committee-pin-input" maxlength="10" placeholder="Masukkan PIN Panitia..." class="w-full text-center tracking-widest text-lg font-extrabold bg-slate-50 border border-slate-300 text-navy-900 rounded-2xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500">
-                    <p class="text-[11px] text-slate-400 mt-2">PIN Default Panitia: <strong class="text-slate-600">2026</strong></p>
                 </div>
                 <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
                     <i data-lucide="unlock" class="w-4 h-4 text-orange-400"></i>
@@ -971,7 +970,7 @@
                 let currentUser = null;
         let submissionsMap = {}; // docId -> submission object
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'quran-camp-im-greenville';
-        const COMMITTEE_PIN = '2026';
+        const COMMITTEE_PIN = '247876';
 
         // ==========================================================
         // KONFIGURASI SUPABASE (isi dua nilai ini setelah membuat project Supabase)
@@ -1224,7 +1223,7 @@
                 showToast('Akses Panitia berhasil dibuka.', 'success');
                 renderCommitteeDashboard();
             } else {
-                showToast('PIN Panitia salah. Gunakan PIN default: 2026', 'error');
+                showToast('PIN Panitia salah. Hubungi ketua panitia.', 'error');
             }
         };
 
